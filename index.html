@@ -1,0 +1,245 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomly — Wellness &amp; Booking Studio</title>
+<style>
+:root{--leaf:#6a9c83;--leaf2:#9fd8bd;--cream:#f4f8f2;--ink:#27433a;--muted:rgba(39,67,58,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Verdana','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;object-fit:cover}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-block;background:var(--leaf);color:#fff;padding:15px 34px;border-radius:99px;font-size:14px;font-weight:700;transition:.3s;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid var(--leaf);color:var(--leaf)}
+.btn.ghost:hover{background:var(--leaf);color:#fff}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(244,248,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(106,156,131,.18)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+.brand{font-size:22px;font-weight:700}
+.brand em{color:var(--leaf);font-style:normal}
+.brand::after{content:"✦";color:var(--leaf2);margin-left:8px;font-size:16px}
+nav ul{display:flex;gap:32px;list-style:none;font-size:14px}
+nav ul a{opacity:.7;transition:.25s;position:relative}
+nav ul a:hover{opacity:1}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;border-radius:2px;background:var(--leaf);transition:.3s}
+nav ul a:hover::after{width:100%}
+
+/* hero */
+header{position:relative;min-height:86vh;display:grid;align-items:center;overflow:hidden}
+header .bg{position:absolute;inset:0}
+header .bg img{width:100%;height:100%;filter:brightness(.7)}
+header .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,67,58,.2),rgba(39,67,58,.65))}
+header .wrap{position:relative;z-index:2;color:#fff;text-align:center}
+header .leaf{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#cdeadd}
+header h1{font-size:clamp(42px,7vw,80px);font-weight:700;line-height:1.04;margin:18px 0}
+header h1 em{font-style:normal;color:#bfe3cd}
+header p{max-width:540px;margin:0 auto 34px;color:rgba(255,255,255,.85);font-size:15.5px}
+header .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+header .btn.ghost{border-color:#fff;color:#fff}
+header .btn.ghost:hover{background:#fff;color:var(--ink)}
+header .stats{display:flex;gap:44px;justify-content:center;margin-top:44px}
+header .stats b{font-size:28px;font-weight:700;display:block}
+header .stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* services */
+section{padding:96px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4.2vw,44px);margin-top:12px}
+.sec-head h2 em{color:var(--leaf);font-style:normal}
+.sec-head p{max-width:500px;margin:14px auto 0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:#fff;border-radius:24px;overflow:hidden;transition:.35s}
+.svc:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(106,156,131,.25)}
+.svc img{height:210px;width:100%;transition:.6s}
+.svc:hover img{transform:scale(1.06)}
+.svc .bd{padding:26px 26px 30px}
+.svc h3{font-size:18px;margin-bottom:8px}
+.svc p{font-size:13.5px;color:var(--muted)}
+.svc .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.svc .pr{font-weight:700;color:var(--leaf)}
+.svc .mini{background:var(--cream);color:var(--leaf);border:1px solid rgba(106,156,131,.35);padding:9px 18px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.3s}
+.svc .mini:hover{background:var(--leaf);color:#fff}
+
+/* why */
+.why{background:#fff}
+.why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wcard{text-align:center;padding:10px 8px}
+.wcard .dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--leaf2),var(--leaf));color:#fff;margin:0 auto 16px}
+.wcard h4{font-size:16px;margin-bottom:6px}
+.wcard p{font-size:13px;color:var(--muted)}
+
+/* booking */
+.book{background:linear-gradient(135deg,#fff,#f0f6f0);border-radius:32px;padding:64px 52px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;box-shadow:0 30px 70px rgba(39,67,58,.12)}
+.book .k{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+.book h2{font-size:clamp(28px,3.8vw,42px);margin:12px 0 14px;line-height:1.15}
+.book h2 em{color:var(--leaf);font-style:normal}
+.book .note{color:var(--muted);font-size:14px}
+.book img{border-radius:20px;width:100%;height:340px}
+form{display:grid;gap:14px}
+form input,form select,form textarea{width:100%;padding:15px 18px;border:1.5px solid rgba(106,156,131,.3);border-radius:14px;font-family:inherit;font-size:14px;background:var(--cream);color:var(--ink)}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--leaf)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.q{background:#fff;border-radius:22px;padding:30px;font-size:14px;box-shadow:0 10px 30px rgba(39,67,58,.06);transition:.3s}
+.q:hover{transform:translateY(-6px)}
+.q .stars{color:#d9b96a;letter-spacing:2px;margin-bottom:12px}
+.q b{display:block;margin-top:16px;font-size:13.5px}
+.q b span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+
+/* footer */
+footer{background:var(--ink);color:rgba(244,248,242,.75);padding:56px 0 0;margin-top:40px}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer h4{color:#fff;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none}
+footer ul li{padding:6px 0;font-size:13.5px}
+footer ul a:hover{color:var(--leaf2);padding-left:6px}
+footer p{font-size:13.5px}
+.foot-bottom{border-top:1px solid rgba(244,248,242,.14);padding:20px 0;display:flex;justify-content:space-between;font-size:12px}
+@media(max-width:880px){.cards{grid-template-columns:1fr}.why .grid{grid-template-columns:1fr 1fr}.book{grid-template-columns:1fr;padding:40px 26px}.quotes{grid-template-columns:1fr}footer .grid{grid-template-columns:1fr 1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">bloomly</div>
+    <ul><li><a href="#services">Services</a></li><li><a href="#why">Why us</a></li><li><a href="#appointment">Book</a></li><li><a href="#stories">Stories</a></li></ul>
+    <a class="btn" href="#appointment">Book a session</a>
+  </div>
+</nav>
+
+<header>
+  <div class="bg"><img src="img/yoga.jpg" alt="Wellness space"></div>
+  <div class="wrap">
+    <p class="leaf reveal" style="transition-delay:.05s">✦ Self-care, reimagined</p>
+    <h1 class="reveal" style="transition-delay:.15s">Small rituals.<br><em>Big calm.</em></h1>
+    <p class="reveal" style="transition-delay:.28s">Book a massage, a breathwork session or a full reset day — all in one place, all in your neighbourhood.</p>
+    <div class="ctas reveal" style="transition-delay:.4s">
+      <a class="btn" href="#appointment">Reserve a session</a>
+      <a class="btn ghost" href="#services">Explore services</a>
+    </div>
+    <div class="stats reveal" style="transition-delay:.5s">
+      <div><b data-count="4.9">0</b><span>Average rating</span></div>
+      <div><b data-count="12000">0</b><span>Sessions booked</span></div>
+      <div><b data-count="3000">0</b><span>Members</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Treatments</p>
+      <h2>Care that <em>resets</em> you</h2>
+      <p>Every session ends with a cup of herbal tea and ten quiet minutes. That part is on the house, forever.</p>
+    </div>
+    <div class="cards">
+      <div class="svc reveal">
+        <img src="img/massage.jpg" alt="Deep tissue massage">
+        <div class="bd"><h3>Deep Tissue Massage</h3><p>60 minutes of pressure exactly where you need it, with your therapist checking in the whole way.</p>
+          <div class="row"><span class="pr">$95</span><button class="mini" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book now</button></div></div>
+      </div>
+      <div class="svc reveal">
+        <img src="img/meditate.jpg" alt="Breathwork circle">
+        <div class="bd"><h3>Breathwork Circle</h3><p>Group guided sessions every Tuesday evening. Leave with your shoulders where they used to be.</p>
+          <div class="row"><span class="pr">$25</span><button class="mini" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book now</button></div></div>
+      </div>
+      <div class="svc reveal">
+        <img src="img/spa.jpg" alt="Full reset day">
+        <div class="bd"><h3>The Full Reset Day</h3><p>Massage, sauna, yoga and a plant-based lunch. Arrive at 9am, leave a different person.</p>
+          <div class="row"><span class="pr">$210</span><button class="mini" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book now</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Why Bloomly</p>
+      <h2>A space built around <em>you</em></h2>
+    </div>
+    <div class="grid">
+      <div class="wcard reveal"><div class="dot">🌿</div><h4>Quiet by design</h4><p>No music loops, no bright lights — just low, warm rooms.</p></div>
+      <div class="wcard reveal"><div class="dot">⏰</div><h4>No overbooking</h4><p>We hold 20% of every day open for walk-ins and reschedules.</p></div>
+      <div class="wcard reveal"><div class="dot">🌱</div><h4>Clean ingredients</h4><p>Organic oils and balms. Nothing synthetic touches your skin.</p></div>
+      <div class="wcard reveal"><div class="dot">🎁</div><h4>Gift-ready</h4><p>Book a session for someone else in under a minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="book" id="appointment">
+      <div class="reveal">
+        <p class="k">Reserve your slot</p>
+        <h2>Book in under <em>60 seconds</em></h2>
+        <p class="note">Free cancellation up to 12 hours before your session. Confirmation lands in your inbox instantly — gift cards available at the desk.</p>
+        <img src="img/candle.jpg" alt="Calm details" style="margin-top:28px">
+      </div>
+      <form class="reveal" onsubmit="alert('Session booked! Check your email for confirmation.');return false">
+        <input type="text" placeholder="Full name" required>
+        <div class="frow">
+          <select><option>Deep Tissue — $95</option><option>Breathwork — $25</option><option>Full Reset — $210</option></select>
+          <input type="date" required>
+        </div>
+        <div class="frow">
+          <input type="time" required>
+          <input type="email" placeholder="Email" required>
+        </div>
+        <textarea rows="2" placeholder="Anything we should know? (injuries, preferences, allergies…)"></textarea>
+        <button class="btn" type="submit">Confirm booking</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Member stories</p>
+      <h2>What our <em>members</em> say</h2>
+    </div>
+    <div class="quotes">
+      <div class="q reveal"><div class="stars">★★★★★</div>My back hasn't felt this good in years. The space is so quiet it resets me the moment I walk in.<b>Priya M.<span>Member since 2024</span></b></div>
+      <div class="q reveal"><div class="stars">★★★★★</div>The breathwork circle is the highlight of my week. I've never been more present, honestly.<b>Tom H.<span>Member since 2025</span></b></div>
+      <div class="q reveal"><div class="stars">★★★★★</div>Booking is effortless and they always accommodate my schedule. A genuinely rare find.<b>Amara K.<span>Member since 2023</span></b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:14px">bloomly</div>
+        <p>A neighbourhood wellness studio for people who need to slow down. Open every day, 8am–9pm.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#why">Why us</a></li><li><a href="#appointment">Book</a></li><li><a href="#stories">Stories</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>12 Garden Row, Old Town</li><li>hello@bloomly.com</li><li>+1 555 010 88</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Bloomly Wellness</span><span>Breathe in, breathe out</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  var cio=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,t=parseFloat(el.dataset.count),dec=t%1!==0;var s=null;function tick(now){if(s===null)s=now;var p=Math.min((now-s)/1600,1);var v=t*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(1):Math.round(v).toLocaleString();if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);cio.unobserve(el)})},{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+})();
+</script>
+</body>
+</html>
